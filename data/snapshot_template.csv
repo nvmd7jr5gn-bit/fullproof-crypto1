@@ -1,0 +1,1 @@
+timestamp,market_id,window_open,window_close,btc_price,market_open_price,volume,bid_size,ask_size,seconds_remaining,quote_age_seconds,btc_quote_age_seconds,up_bid,up_ask,down_bid,down_ask,up_ask_depth_usd,down_ask_depth_usd,up_bid_depth_usd,down_bid_depth_usd,candle_open,candle_high,candle_low,candle_close,momentum,volume_zscore,volatility,order_book_imbalance,up_win

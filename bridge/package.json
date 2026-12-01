@@ -1,0 +1,13 @@
+{
+  "name": "fullproof-polymarket-us-readonly-bridge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stream": "node market_stream.mjs",
+    "discover": "node discover_markets.mjs",
+    "inspect": "node inspect_market.mjs"
+  },
+  "dependencies": {
+    "polymarket-us": "^2.0.0"
+  }
+}

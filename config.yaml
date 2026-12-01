@@ -1,0 +1,76 @@
+app:
+  name: "FullProof Crypto"
+  mode: "paper"
+  asset: "BTC"
+  market_duration_seconds: 300
+  timezone: "UTC"
+
+risk:
+  bankroll_usd: 2500.0
+  max_exposure_fraction_per_signal: 0.01
+  daily_loss_stop_fraction: 0.03
+  max_open_paper_positions: 1
+
+signals:
+  min_probability: 0.70
+  min_net_edge: 0.05
+  max_signal_age_seconds: 5
+  min_top_of_book_size_usd: 100.0
+  max_seconds_remaining: 285
+  min_seconds_remaining: 15
+  min_contract_price: 0.05
+  max_contract_price: 0.95
+  # Must be confirmed from the actual venue fee schedule before using live quotes.
+  fee_per_share_usd: 0.0
+  slippage_per_share_usd: 0.01
+
+model:
+  require_calibrated_probabilities: true
+  path: "models/btc_up_model.joblib"
+  minimum_training_rows: 2000
+  holdout_fraction: 0.20
+  random_state: 42
+
+tracking:
+  database_path: "data/fullproof.sqlite3"
+
+swing:
+  entry_up_probability: 0.72
+  entry_down_probability: 0.28
+  exit_up_below: 0.48
+  exit_down_above: 0.52
+  entry_confirm_updates: 2
+  min_seconds_between_entries: 3
+  max_btc_data_age_seconds: 5
+  min_imbalance: 0.05
+  exit_imbalance_threshold: 0.15
+  exit_momentum_threshold: 0.0001
+  min_momentum_abs: 0.0
+  min_candle_body_fraction: 0.08
+  up_close_location_min: 0.55
+  down_close_location_max: 0.45
+  min_volume_zscore: -0.5
+  min_realized_volatility: 0.0
+  max_realized_volatility: 0.01
+
+market_data_polling:
+  enabled: false  # Enable only after confirming the exact market slug and public REST limits.
+  interval_seconds: 2.0  # Conservative research default; not a venue-published rate limit.
+  order_book_every_n_polls: 5
+  max_backoff_seconds: 60.0
+  snapshot_path: "data/polymarket_public_snapshots.jsonl"
+
+venue:
+  name: "polymarket_us"
+  mode: "read_only"
+  public_api_base: "https://gateway.polymarket.us"
+  # Authenticated market WebSocket scaffold only; do not enable until auth and scope are confirmed.
+  market_websocket: "wss://api.polymarket.us/v1/ws/markets"
+  # Verified from the user-provided Polymarket US share link and official market page.
+  market_slugs:
+    - "btc-updown-5m-2026-11-26-0250z"
+  contract_reference: "CF Benchmarks BRTI"
+  settlement_rule: "Compare official BRTI 60-observation simple averages in the final minute before window start and end; round each average to $0.01; UP wins on end >= start."
+  window_start_utc: "2026-11-26T02:50:00Z"
+  window_end_utc: "2026-11-26T02:55:00Z"
+  trading_enabled: false

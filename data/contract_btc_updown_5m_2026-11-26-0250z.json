@@ -1,0 +1,29 @@
+{
+  "venue": "polymarket_us",
+  "market_slug": "btc-updown-5m-2026-11-26-0250z",
+  "market_url": "https://polymarket.us/event/btc-updown-5m-2026-11-26-0250z",
+  "asset": "BTC",
+  "window_start_utc": "2026-11-26T02:50:00Z",
+  "window_end_utc": "2026-11-26T02:55:00Z",
+  "official_reference": "CF Benchmarks BRTI",
+  "settlement_method": {
+    "sampling_window": "The final minute before each boundary",
+    "observations": 60,
+    "aggregation": "Simple arithmetic average of the 60 BRTI observations",
+    "rounding": "Nearest $0.01",
+    "up_condition": "Ending official average >= opening official average",
+    "down_condition": "Ending official average < opening official average"
+  },
+  "modeling_constraints": [
+    "Do not substitute BTC spot exchange prices for BRTI settlement values.",
+    "Use the market API assetPriceTerms.priceToBeat as the authoritative stamped opening reference when present.",
+    "Use official settlement result and market status for final paper-trade resolution.",
+    "Do not infer settlement from the final spot candle or last tick."
+  ],
+  "verification_status": {
+    "share_page_and_rules": "verified_from_user_supplied_public_market_page",
+    "official_api_payload": "not_yet_live_integration_tested",
+    "brti_tick_feed": "not_connected",
+    "market_websocket": "requires_authenticated_api_key"
+  }
+}
